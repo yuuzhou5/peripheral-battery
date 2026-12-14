@@ -15,14 +15,24 @@ The K17 Max works over Bluetooth with its stock firmware. The app reads the acce
 
 You’ll need macOS 13 or later and the Xcode Command Line Tools. If needed, install them with `xcode-select --install`. The app has no third-party dependencies.
 
-```sh
-git clone https://github.com/yuuzhou5/peripheral-battery.git
-cd peripheral-battery
-zsh build.sh
-open "build/Peripheral Battery.app"
+Copy this prompt into an AI coding agent that can run commands on your Mac.
+
+```text
+Build, install, and launch Peripheral Battery on this Mac.
+
+Use the current checkout if available, or clone
+https://github.com/yuuzhou5/peripheral-battery.git.
+
+Check that macOS 13 or later and the Xcode Command Line Tools are installed.
+From the project root, run zsh build.sh, then run
+"build/Peripheral Battery.app/Contents/MacOS/PeripheralBattery" --self-test.
+
+If the tests pass, copy "build/Peripheral Battery.app" to ~/Applications
+and launch the installed copy. Run the installed executable with --check
+and report the battery readings and any devices that didn’t respond.
 ```
 
-To install the app, copy **Peripheral Battery.app** from `build` to `~/Applications`. To launch it automatically when you sign in, add that copy to your login items under **System Settings → General → Login Items**.
+To launch the app automatically when you sign in, add it to your login items under **System Settings → General → Login Items**.
 
 ## Diagnostics
 
