@@ -1,0 +1,4 @@
+.DS_Store
+/build/
+/firmware/*.bin
+/firmware/SHA256SUMS
