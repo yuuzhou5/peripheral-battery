@@ -1,19 +1,19 @@
 # Peripheral Battery
 
-Veja a bateria do teclado e do mouse na barra de menus do macOS. O app usa Swift e AppKit, atualiza as leituras a cada 60 segundos e ao despertar do Mac. Para consultar na hora, clique no ícone e escolha **Atualizar agora**.
+Check your keyboard and mouse battery levels in the macOS menu bar. This native Swift and AppKit app refreshes every 60 seconds and whenever your Mac wakes up. To refresh manually, click the menu bar icon and choose **Atualizar agora** (Refresh now).
 
-## Dispositivos testados
+## Tested devices
 
-| Dispositivo | Conexão | Leitura |
+| Device | Connection | Battery information |
 | --- | --- | --- |
-| Keychron K17 Max | Bluetooth Low Energy | Porcentagem, mesmo sem o receptor USB |
-| Logitech G PRO X Superlight 2 | Receptor LIGHTSPEED `046D:C547` | Porcentagem e estado de carregamento |
+| Keychron K17 Max | Bluetooth Low Energy | Battery percentage, even with the USB receiver unplugged |
+| Logitech G PRO X Superlight 2 | LIGHTSPEED receiver `046D:C547` | Battery percentage and charging status |
 
-O K17 Max funciona por Bluetooth com o firmware original. O app usa a leitura de acessórios do macOS. Para o mouse, consulta o recurso [Unified Battery do HID++](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-logitech-hidpp.c).
+The K17 Max works over Bluetooth with its stock firmware. The app reads the accessory battery level reported by macOS. For the mouse, it queries the [HID++ Unified Battery feature](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-logitech-hidpp.c).
 
-## Compilar e abrir
+## Build and run
 
-Use macOS 13 ou posterior com as ferramentas de linha de comando do Xcode. Se necessário, instale-as com `xcode-select --install`. O app dispensa pacotes externos.
+You’ll need macOS 13 or later and the Xcode Command Line Tools. If needed, install them with `xcode-select --install`. The app has no third-party dependencies.
 
 ```sh
 git clone https://github.com/yuuzhou5/peripheral-battery.git
@@ -22,20 +22,20 @@ zsh build.sh
 open "build/Peripheral Battery.app"
 ```
 
-Para manter o app instalado, copie **Peripheral Battery.app** de `build` para `~/Applications`. Para abri-lo ao iniciar a sessão, adicione essa cópia em **Ajustes do Sistema → Geral → Itens de Início**.
+To install the app, copy **Peripheral Battery.app** from `build` to `~/Applications`. To launch it automatically when you sign in, add that copy to your login items under **System Settings → General → Login Items**.
 
-## Diagnóstico
+## Diagnostics
 
-Execute os comandos na raiz do projeto após compilar.
+After building the app, run these commands from the project root.
 
 ```sh
 app="build/Peripheral Battery.app/Contents/MacOS/PeripheralBattery"
-"$app" --check      # Mostra as leituras atuais
-"$app" --self-test  # Testa os decodificadores sem exigir periféricos
-"$app" --probe      # Consulta as interfaces dos dispositivos
+"$app" --check      # Show current battery readings
+"$app" --self-test  # Test the decoders without connected devices
+"$app" --probe      # Query device interfaces for diagnostics
 ```
 
-- **Teclado ausente** — acorde o teclado, confirme a conexão Bluetooth e execute `pmset -g accps`. Procure a linha de `Keychron K17 Max` com a porcentagem. Sem leitura válida, o app oculta o teclado.
-- **Mouse com um traço** — mova o mouse e escolha **Atualizar agora**. Quando a consulta falha, o app descarta o valor anterior.
+- **Keyboard missing** — Wake the keyboard, check its Bluetooth connection, and run `pmset -g accps`. Look for a percentage next to `Keychron K17 Max`. The app hides the keyboard when it can’t get a valid reading.
+- **Mouse shows a dash** — Move the mouse and choose **Atualizar agora** (Refresh now). The app discards the previous reading if a query fails.
 
-O app faz as consultas localmente. Não captura teclas, altera configurações dos periféricos nem instala firmware.
+All queries run locally. The app does not capture keystrokes, change device settings, or install firmware.
